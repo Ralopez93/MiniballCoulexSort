@@ -55,6 +55,7 @@ void doppler::ExpDefs(int Zb_, float Ab_, int Zt_, float At_, float Eb_,
   usekinloss = usekinloss_;
   calfile = calfile_;
   intcalfile = intcalfile_;
+  intcal = nullptr;
   rng = TRandom3(1);
 
   return;
