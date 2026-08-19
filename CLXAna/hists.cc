@@ -29,7 +29,9 @@ void hists::Initialise(doppler dc_) {
   tree->Branch("laser", &laser, "laser/I");
   tree->Branch("np", &np, "np/I");          //
   tree->Branch("tdpp", &tdpp, "tdpp/D");    // time difference for 2p events; 0 for 1p event
-  tree->Branch("time", time, "time[np]/D"); // Particle timestamp.
+  tree->Branch("p_time", p_time, "p_time[np]/D"); // Particle timestamp.
+  tree->Branch("ss_time", ss_time, "ss_time[np]/D"); // Particle timestamp.
+  tree->Branch("t1_time", t1_time, "t1_time[np]/D"); // Particle timestamp.
   tree->Branch("pid", pid, "pid[np]/I");    // particle ID: 0: target-like, 1: beam-like as defined by cuts
   tree->Branch("quad", quad, "quad[np]/I"); // quadrant ID
   tree->Branch("ring", ring, "ring[np]/I"); // ring ID
@@ -88,7 +90,9 @@ void hists::resetVar() {
   Ptd_passed.resize(0);
   Ppid_passed.resize(0);
   PTheta_passed.resize(0);
-  times_passed.resize(0);
+  p_times_passed.resize(0);
+  ss_times_passed.resize(0);
+  t1_times_passed.resize(0);
 
   ng = 0;
   laser = 0;
@@ -156,7 +160,10 @@ bool hists::doRoutine1P(float GEn, float GTh, float GPh, int GCluid, int GCid,
   np = 1;
   tdpp = 0.;
 
-  time[0] = times_passed[0];
+  p_time[0] = p_times_passed[0];
+  ss_time[0] = ss_times_passed[0];
+  t1_time[0] = t1_times_passed[0];
+
   ep[0] = 0.;
   er[0] = 0.;
 
@@ -322,8 +329,15 @@ bool hists::doRoutine2P(float GEn, float GTh, float GPh, int GCluid, int GCid,
   np = 2;
   tdpp = Ptd_passed[it] - Ptd_passed[ib];
 
-  time[PID_BEAM] = times_passed[ib];
-  time[PID_TARG] = times_passed[it];
+  p_time[PID_BEAM] = p_times_passed[ib];
+  p_time[PID_TARG] = p_times_passed[it];
+
+  ss_time[PID_BEAM] = ss_times_passed[ib];
+  ss_time[PID_TARG] = ss_times_passed[it];
+
+  t1_time[PID_BEAM] = t1_times_passed[ib];
+  t1_time[PID_TARG] = t1_times_passed[it];
+
 
   // ordering: 0 for beam, 1 for target (as for 110Sn)
   quad[PID_TARG] = Pquad_passed[it];
@@ -436,7 +450,8 @@ bool hists::FillTree(float GEn, float GTh, float GPh, int GCluid, int GCid,
                      vector<float> GCor_Gtd, vector<int> Laser,
                      vector<float> PEn, vector<int> Pnf, vector<int> Pnb,
                      vector<int> Psec, vector<int> Pquad, vector<float> Ptd,
-                     vector<double> Ptimes, int cur_run_nbr) {
+                     vector<double> Ptimes, vector<double> SStimes, vector<double> T1times,
+                     int cur_run_nbr) {
 
   resetVar();
 
@@ -457,7 +472,9 @@ bool hists::FillTree(float GEn, float GTh, float GPh, int GCluid, int GCid,
       Ptd_passed.push_back(Ptd[i]);
       Ppid_passed.push_back(cut);
       PTheta_passed.push_back(PTheta);
-      times_passed.push_back(Ptimes[i]);
+      p_times_passed.push_back(Ptimes[i]);
+      ss_times_passed.push_back(SStimes[i]);
+      t1_times_passed.push_back(T1times[i]);
     }
   }
 

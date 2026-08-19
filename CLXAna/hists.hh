@@ -42,7 +42,9 @@ public:
   int np;
   int run_nbr;    // For a lack of better solutions, going to tag each entry with the run number. Woo.
   double tdpp;    // Particle-Particle time difference in 25 ns timestamps.
-  double time[P_ARR_LEN]; // Particle timestamp in 25 ns timestamps.
+  double p_time[P_ARR_LEN]; // Particle timestamp in 25 ns timestamps.
+  double ss_time[P_ARR_LEN]; // Particle timestamp in 25 ns timestamps.
+  double t1_time[P_ARR_LEN]; // Particle timestamp in 25 ns timestamps.
   int pid[P_ARR_LEN];
   int quad[P_ARR_LEN];
   int ring[P_ARR_LEN];
@@ -88,7 +90,7 @@ public:
   bool FillTree(float GEn, float GTh, float GPh, int GCluid, int GCid, int GSid, vector <float> GCor_GEn, vector <float> GCor_GTh,
 		vector <float> GCor_GPh, vector <int> GCor_GCluID, vector <int> GCor_GCid, vector <int> GCor_GSid, vector <float> GCor_Gtd,
 		vector <int> Laser, vector <float> PEn, vector<int> Pnf, vector<int> Pnb, vector<int> Psec,
-		vector <int> Pquad, vector <float> Ptd, vector<double> Ptimes, int cur_run_nbr);
+		vector <int> Pquad, vector <float> Ptd, vector<double> Ptimes, vector<double> SStimes, vector<double> T1times, int cur_run_nbr);
   
 private:
   vector<int> laser_passed;
@@ -100,7 +102,9 @@ private:
   vector<float> Ptd_passed;
   vector<int> Ppid_passed;
   vector<float> PTheta_passed;
-  vector<double> times_passed;
+  vector<double> p_times_passed;
+  vector<double> ss_times_passed;
+  vector<double> t1_times_passed;
 
   void resetVar();
   bool doRoutine1P(float GEn, float GTh, float GPh, int GCluid, int GCid,

@@ -67,9 +67,9 @@ class g_clx : public TObject {
 	vector <float>  gcor_pha;	///< vector of correlated phi angles
 	vector <float>  gcor_gtd;	///< vector of time-difference to original gamma-ray
 	vector <float>  pen;		///< particle energies
-	vector <double> time;		///< particle timestamps
-	vector <double> t1t;		///< T1 timestamps
-	vector <double> sst;		///< supercycle timestamps
+	vector <double> p_time;		///< particle timestamps
+	vector <double> t1_time;		///< T1 timestamps
+	vector <double> ss_time;		///< supercycle timestamps
 	vector <float>  td;			///< particle-gamma time difference in 25 ns timestamps
 	vector <int>    nf;			///< annular (front) strip ID of particle (0 = outer; 15 inner)
 	vector <int>    nb;			///< secular (back) strip ID of particle (0 to 12; clockwise wrt beam)
@@ -247,9 +247,9 @@ void g_clx::Init( TTree *tree ) {
 	fChain->SetBranchAddress("gcor_pha", &gcor_pha, &b_mbevts_gcor_pha);
 	fChain->SetBranchAddress("gcor_gtd", &gcor_gtd, &b_mbevts_gcor_gtd);
 	fChain->SetBranchAddress("pen", &pen, &b_mbevts_pen);
-	fChain->SetBranchAddress("time", &time, &b_mbevts_time);
-	fChain->SetBranchAddress("t1t", &t1t, &b_mbevts_t1t);
-	fChain->SetBranchAddress("sst", &sst, &b_mbevts_sst);
+	fChain->SetBranchAddress("time", &p_time, &b_mbevts_time);
+	fChain->SetBranchAddress("t1t", &t1_time, &b_mbevts_t1t);
+	fChain->SetBranchAddress("sst", &ss_time, &b_mbevts_sst);
 	fChain->SetBranchAddress("td", &td, &b_mbevts_td);
 	fChain->SetBranchAddress("nf", &nf, &b_mbevts_nf);
 	fChain->SetBranchAddress("nb", &nb, &b_mbevts_nb);
