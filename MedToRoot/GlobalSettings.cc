@@ -168,14 +168,6 @@ void GlobalSettings::ReadUnpackerSettings() {
     exit(1);
   }
 
-  if ((tempUppEdge * 1000 / 25) > USHRT_MAX) {
-    cerr << __PRETTY_FUNCTION__
-         << ": Invalid EBIS edge settings! Upper edge too large and will lead to overflow!"
-         << " Upper edge: " << tempUppEdge << " us."
-         << endl;
-    exit(1);
-  }
-
   fEbisWindowLowerEdge = tempLowEdge;
   fEbisWindowUpperEdge = tempUppEdge;
 

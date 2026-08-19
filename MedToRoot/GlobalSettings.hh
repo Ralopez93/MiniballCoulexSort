@@ -172,9 +172,9 @@ class GlobalSettings : public TObject {
 
   unsigned short NofCaenAdc() { return fNofCaenAdc; };
 
-  unsigned short EbisWindowLowerEdge() { return fEbisWindowLowerEdge; };
+  unsigned int EbisWindowLowerEdge() { return fEbisWindowLowerEdge; };
 
-  unsigned short EbisWindowUpperEdge() { return fEbisWindowUpperEdge; };
+  unsigned int EbisWindowUpperEdge() { return fEbisWindowUpperEdge; };
 
   long long DgfInitDelay() { return fDgfInitDelay; };
 
@@ -259,8 +259,8 @@ class GlobalSettings : public TObject {
   bool fMesytecAdc;
   bool fSPEDEChamb;
   unsigned short fNofCaenAdc;
-  unsigned short fEbisWindowLowerEdge;
-  unsigned short fEbisWindowUpperEdge;
+  unsigned int fEbisWindowLowerEdge;
+  unsigned int fEbisWindowUpperEdge;
 
   long long fDgfInitDelay;
 
