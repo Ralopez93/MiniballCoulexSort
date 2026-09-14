@@ -163,7 +163,7 @@ void ParticleGammaTree::CLXCoincidences() {
 
       // Push back the temporary event to the mb_evts vector
     }  // i (looped over all gammas, non-addback)
-
+    fill_mb_evts.SetRunNbr(cur_run_nbr);
     mb_evts.push_back(fill_mb_evts);
   }
 

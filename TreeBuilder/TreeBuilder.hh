@@ -34,6 +34,7 @@ bool cdpad = false;
 bool ionch = false;
 bool spede = false;
 bool verbose = false;
+int cur_run_nbr = -1;
 CommandLineInterface *interface = new CommandLineInterface();
 
 void PrintInput();

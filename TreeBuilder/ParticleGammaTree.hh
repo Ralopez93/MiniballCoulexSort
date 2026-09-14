@@ -90,6 +90,9 @@ class ParticleGammaTree : public TObject {
   };
 
   /// Initalise variables
+  virtual void SetRunNbr(int _cur_run_nbr);
+
+  /// Initalise variables
   virtual void InitialiseVariables();
 
   /// Setup histograms
@@ -181,6 +184,9 @@ class ParticleGammaTree : public TObject {
   float tdiffGG;
   int coinc_flag;
 
+  // Run number
+  int cur_run_nbr;
+
   // Counters
   unsigned int ParticleCounterQ[4];
 
@@ -211,6 +217,10 @@ ParticleGammaTree::ParticleGammaTree(TChain *tree, BuiltEvent *evt) : fTree(0) {
 ParticleGammaTree::~ParticleGammaTree() {
   if (!fTree) return;
   delete fTree->GetCurrentFile();
+}
+
+void ParticleGammaTree::SetRunNbr(int _cur_run_nbr) {
+  cur_run_nbr = _cur_run_nbr;
 }
 
 void ParticleGammaTree::InitialiseVariables() {

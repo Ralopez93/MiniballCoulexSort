@@ -23,6 +23,7 @@ void mbevts::Initialise() {
 	cluid=-1;
 	tha=-1;
 	pha=-1;
+	run=-1;
 	
 	gcor_gen.resize(0);
 	gcor_cid.resize(0);
@@ -63,7 +64,8 @@ void mbevts::CopyData( mbevts src ) {
 	cluid = src.cluid;
 	tha = src.tha;
 	pha = src.pha;
-	
+	run = src.run;
+
 	gcor_gen = src.gcor_gen;
 	gcor_cid = src.gcor_cid;
 	gcor_sid = src.gcor_sid;
@@ -146,6 +148,10 @@ void mbevts::SetCorGamGtd( float td ) {
   gcor_gtd.push_back( td );	
 }
 
+void mbevts::SetRunNbr( int nbr ) {
+  run = nbr;
+}
+
 
 float mbevts::GetGen() {
   return gen;
@@ -218,6 +224,12 @@ int mbevts::GetNb( int nr ) {
 int mbevts::GetSector( int nr ) {
 	
 	return sector[nr];
+	
+}
+
+int mbevts::GetRunNbr() {
+	
+	return run;
 	
 }
 

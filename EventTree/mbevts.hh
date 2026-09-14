@@ -29,7 +29,8 @@ public:
 	void SetCorGamCid(int id);
 	void SetCorGamSid(int id);
 	void SetCorGamGtd(float td);
-  
+	void SetRunNbr(int run);
+
   
 	void SetPart(float en, int f, int b, int s, double t, double ss, double t1, float ctd, int co, int quad, int laserflag);
 	void SearchCoin();
@@ -42,6 +43,7 @@ public:
 	float GetGen();
 	float GetTheta();
 	float GetPhi();
+	int GetRunNbr();
     
 	float GetPen(int nr);
 	int GetNrParts();
@@ -62,7 +64,7 @@ private:
 	int cluid;	///< Miniball cluster id (0-7)
 	float tha;	///< gamma-ray theta angle in radians
 	float pha;	///< gamma-ray phi angle in radians
-
+	int run;
   
 	
 	// list of correlated singles gammas

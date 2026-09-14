@@ -23,6 +23,7 @@ int main(int argc, char* argv[]) {
   interface->Add("-spede", "SPEDE", &spede);
   interface->Add("-cdpad", "CD-PAD", &cdpad);
   interface->Add("-ionch", "IonChamber", &ionch);
+  interface->Add("-cur_run_nbr", "cur_run_nbr", &cur_run_nbr);
   interface->Add("-vl", "verbose", &verbose);
 
   interface->CheckFlags(argc, argv);
@@ -142,6 +143,8 @@ int main(int argc, char* argv[]) {
   // ------------------------------------------------------------------------ //
   // Call the particle-gamma analysis routine, clean up and finish
   // ------------------------------------------------------------------------ //
+  if (cur_run_nbr > 0)
+    pg_ana.SetRunNbr(cur_run_nbr);
 
   pg_ana.Loop(OutputFile);
 
