@@ -32,7 +32,7 @@ void hists::Initialise(doppler dc_) {
   tree->Branch("p_time", p_time, "p_time[np]/D"); // Particle timestamp.
   tree->Branch("ss_time", ss_time, "ss_time[np]/D"); // Particle timestamp.
   tree->Branch("t1_time", t1_time, "t1_time[np]/D"); // Particle timestamp.
-  tree->Branch("pid", pid, "pid[np]/I");    // particle ID: 0: target-like, 1: beam-like as defined by cuts
+  tree->Branch("pid", pid, "pid[np]/I");    // particle ID: 0: beam-like, 1: target-like as defined by cuts
   tree->Branch("quad", quad, "quad[np]/I"); // quadrant ID
   tree->Branch("ring", ring, "ring[np]/I"); // ring ID
   tree->Branch("sect", sect, "sect[np]/I"); // sector ID
