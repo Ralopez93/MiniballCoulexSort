@@ -233,8 +233,17 @@ int mbevts::GetRunNbr() {
 	
 }
 
-void mbevts::SetPart( float en, int f, int b, int s, double t, double ss, double t1, float ctd,
-							int co, int quad, int laserflag ) { 
+void mbevts::SetPart(float en,
+										 int f,
+										 int b,
+										 int s,
+										 double t,
+										 double ss,
+										 double t1,
+										 float ctd,
+										 int co,
+										 int quad,
+										 int laserflag ) { 
 
   //	laser=laserflag;
   laser.push_back(laserflag);

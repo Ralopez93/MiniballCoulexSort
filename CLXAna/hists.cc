@@ -193,7 +193,8 @@ bool hists::doRoutine1P(float GEn, float GTh, float GPh, int GCluid, int GCid,
 
   for (int i = 0; i < ng - 1; i++) {
     eg[i + 1] = GCor_GEn[i];
-    td[i + 1] = GCor_Gtd[i];
+    // Note: Adding offset, since Gtd is only time difference between gamma events.
+    td[i + 1] = td[0] + GCor_Gtd[i];
     thg[i + 1] = GCor_GTh[i];
     phg[i + 1] = GCor_GPh[i];
     clu[i + 1] = GCor_GCluID[i];
@@ -395,7 +396,8 @@ bool hists::doRoutine2P(float GEn, float GTh, float GPh, int GCluid, int GCid,
 
   for (int i = 0; i < ng - 1; i++) {
     eg[i + 1] = GCor_GEn[i];
-    td[i + 1] = GCor_Gtd[i];
+    // Note: Adding offset, since Gtd is only time difference between gamma events.
+    td[i + 1] = td[0] + GCor_Gtd[i];
     thg[i + 1] = GCor_GTh[i];
     phg[i + 1] = GCor_GPh[i];
     clu[i + 1] = GCor_GCluID[i];
@@ -431,7 +433,7 @@ bool hists::doRoutine2P(float GEn, float GTh, float GPh, int GCluid, int GCid,
  * @param GCor_GCluID Vector of correlated cluster IDs {[0-7]}.
  * @param GCor_GCid Vector of correlated core IDs {[0-23]}.
  * @param GCor_GSid Vector of correlated segment IDs {[0-6]}.
- * @param GCor_Gtd Vector of time-difference to original gamma-ray {[25 ns]}
+ * @param GCor_Gtd Vector of time-difference to reference gamma-ray {[25 ns]}
  * @param Laser Laser flag (on = 1, off = 0).
  * @param PEn Particle energies [keV].
  * @param Pnf Annular (front) strip ID of particle (0 = outer; 15 inner). A.K.A front CD Ring ID.
@@ -439,7 +441,7 @@ bool hists::doRoutine2P(float GEn, float GTh, float GPh, int GCluid, int GCid,
  * @param Psec Sector of C-REX (0 = FCD; 1 = FBarrel; 2 = BBarrel; 3 = BCD).
  *              FCD = Forward CD? BCD = Backward CD?
  * @param Pquad Detector (quadrant) number of particle
- * @param Ptd Particle-gamma time difference in 25 ns timestamps.
+ * @param Ptd Particle-gamma time difference in 25 ns timestamps. The gamma used is the 'reference' gamma.
  * @param Ptimes Particle times in 25 ns timestamps.
  * @param cur_run_nbr The current run number or 0 if not provided by user.
  */

@@ -40,14 +40,13 @@ void ParticleGammaTree::FillCLXTree() {
     write_mb_evts.CopyData(mb_evts[j]);
 
     // Standard particle-gamma coincidences
-    if (write_mb_evts.GetNrPrompt() > 0 || write_mb_evts.GetNrRandom() > 0 ||
+    if (write_mb_evts.GetNrPrompt() > 0 ||
+        write_mb_evts.GetNrRandom() > 0 ||
         write_mb_evts.GetNrDelayed() > 0) {
       g_clx->Fill();
 
-    }
-
     // Gamma-gamma coincidences, with or without particles
-    else if (gamgam && write_mb_evts.GetNrGammas() > 1)
+    } else if (gamgam && write_mb_evts.GetNrGammas() > 1)
       g_clx->Fill();
 
     // Gamma singles, with or without particles (source data)
@@ -78,20 +77,14 @@ void ParticleGammaTree::FillTREXTree() {
 // Gamma/electron-particle coincidences for Coulex etc.
 // ------------------------------------------------------------------------ //
 void ParticleGammaTree::CLXCoincidences() {
-  //  cout<<"Inside CLXCoinc "<<pf.ReconstructedSize()<<endl;
-  // Start with gammas
-  //  if (
-  //  cout<<"ab.GetGenSize() vs pf.ReconstructedSize(): "<<ab.GetGenSize()<<" vs
-  //  "<<pf.ReconstructedSize()<<endl;
-
-  // singles
+  // Start with gammas, singles
   if (ab.GetGenSize() > 0) {
-    for (unsigned int i = 0; i < ab.GetGenSize();
-         i++) {  // addback vector size > 0 to fill
+    // addback vector size > 0 to fill
+    for (unsigned int i = 0; i < ab.GetGenSize(); i++) {
 
       // Initialise temporary event
       fill_mb_evts.Initialise();
-      //    cout<<"initialize successful "<<i<<endl;
+
       // Fill temporary event
       fill_mb_evts.SetGen(ab.GetGen(i));
       fill_mb_evts.SetCluid(ab.GetClu(i));
@@ -101,8 +94,6 @@ void ParticleGammaTree::CLXCoincidences() {
       fill_mb_evts.SetPhi(gamma_phi[ab.GetClu(i)][ab.GetCid(i) % 3][ab.GetSid(i)]);
 
       // Do particles
-      //    if (pf.ReconstructedSize() > 0)
-      //    cout<<"pf.ReconstructedSize(): "<<pf.ReconstructedSize()<<endl;
       for (unsigned int j = 0; j < pf.ReconstructedSize(); j++) {
         tdiffPG = pf.GetTime(j) - ab.GetGtd(i);
 
@@ -112,16 +103,13 @@ void ParticleGammaTree::CLXCoincidences() {
 
           if (tMinRandomElectron <= tdiffPG && tdiffPG < tMaxRandomElectron)
             coinc_flag = 1;
-          else if (tMinPromptElectron <= tdiffPG &&
-                   tdiffPG < tMaxPromptElectron)
+          else if (tMinPromptElectron <= tdiffPG && tdiffPG < tMaxPromptElectron)
             coinc_flag = 0;
           else
             coinc_flag = -1;
 
-        }
-
-        // gamma-rays
-        else {
+        // gamma-rays 
+        } else {
           tdiff_gp->Fill(tdiffPG);
           tdiff_gp_q[pf.GetQuad(j)]->Fill(tdiffPG - Cal->AdcTime(pf.GetQuad(j)));
 
@@ -136,18 +124,25 @@ void ParticleGammaTree::CLXCoincidences() {
         }
 
         // Add particle
-        fill_mb_evts.SetPart(
-            pf.GetPEn(j), pf.GetNf(j), pf.GetNb(j), pf.GetSector(j),
-            pf.GetTime(j), (double)event->SuperCycleTime(),
-            (double)event->T1Time(), (float)tdiffPG, (int)coinc_flag,
-            pf.GetQuad(j), (int)pf.GetLaser(j));
-
+        fill_mb_evts.SetPart(pf.GetPEn(j),
+                             pf.GetNf(j),
+                             pf.GetNb(j),
+                             pf.GetSector(j),
+                             pf.GetTime(j),
+                             (double)event->SuperCycleTime(),
+                             (double)event->T1Time(),
+                             (float)tdiffPG,
+                             (int)coinc_flag,
+                             pf.GetQuad(j),
+                             (int)pf.GetLaser(j));
       }  // End loop All the particles
 
       // Look for correlated gammas or electrons
       for (unsigned int k = 0; k < ab.GetGenSize(); k++) {
         // skip if it's the same gamma event as before
-        if (k == i) continue;
+        if (k == i)
+          continue;
+
         fill_mb_evts.SetCorGamGen(ab.GetGen(k));
         fill_mb_evts.SetCorGamCluid(ab.GetClu(k));
         fill_mb_evts.SetCorGamCid(ab.GetCid(k));
@@ -163,6 +158,7 @@ void ParticleGammaTree::CLXCoincidences() {
 
       // Push back the temporary event to the mb_evts vector
     }  // i (looped over all gammas, non-addback)
+
     fill_mb_evts.SetRunNbr(cur_run_nbr);
     mb_evts.push_back(fill_mb_evts);
   }
@@ -211,11 +207,14 @@ void ParticleGammaTree::TREXCoincidences() {
         coinc_flag = -1;
 
       // Add particle
-      fill_tr_evts.SetGamma(
-          ab.GetGen(j), ab.GetCid(j), ab.GetSid(j), ab.GetClu(j),
-          gamma_theta[ab.GetClu(j)][ab.GetCid(j) % 3][ab.GetSid(j)],
-          gamma_phi[ab.GetClu(j)][ab.GetCid(j) % 3][ab.GetSid(j)], tdiffPG,
-          coinc_flag);
+      fill_tr_evts.SetGamma(ab.GetGen(j),
+                            ab.GetCid(j),
+                            ab.GetSid(j),
+                            ab.GetClu(j),
+                            gamma_theta[ab.GetClu(j)][ab.GetCid(j) % 3][ab.GetSid(j)],
+                            gamma_phi[ab.GetClu(j)][ab.GetCid(j) % 3][ab.GetSid(j)],
+                            tdiffPG,
+                            coinc_flag);
 
     }  // j: gammas
 
@@ -248,7 +247,8 @@ void ParticleGammaTree::GammaGammaCoincidences() {
       if (j == i) continue;
 
       // Skip over the electrons
-      if (ab.GetClu(i) == 8 || ab.GetClu(j) == 8) continue;
+      if (ab.GetClu(i) == 8 || ab.GetClu(j) == 8)
+        continue;
 
       tdiffGG = ab.GetGtd(j) - ab.GetGtd(i);
 
@@ -261,8 +261,7 @@ void ParticleGammaTree::GammaGammaCoincidences() {
       }
 
       // Time-random gate
-      if (tMinRandomGamma <= TMath::Abs(tdiffGG) &&
-          TMath::Abs(tdiffGG) < tMaxRandomGamma) {
+      if (tMinRandomGamma <= TMath::Abs(tdiffGG) && TMath::Abs(tdiffGG) < tMaxRandomGamma) {
         gg_ran->Fill(ab.GetGen(i), ab.GetGen(j));
       }
     }
